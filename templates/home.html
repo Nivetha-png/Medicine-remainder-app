@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block body %}
+{% set token %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endset %}
+<h1>{{ "Edit medicine" if edit else "Today’s medicines" }}</h1>
+<p id="alert" role="status"></p>
+{% for m in meds %}
+<article class="{{ 'due' if m.taken_on != today and m.at <= now() else '' }}">
+<strong>{{ m.at }}: {{ m.name }}</strong><br>{{ m.dose }} {% if m.taken_on == today %}✅ Taken{% endif %}<br>
+{% if m.taken_on != today %}<form method="post" action="/taken/{{ m.id }}">{{ token }}<button>Mark taken</button></form>{% endif %}
+<a href="/edit/{{ m.id }}">Edit</a>
+<form method="post" action="/delete/{{ m.id }}" onsubmit="return confirm('Delete this medicine?')">{{ token }}<button>Delete</button></form>
+</article>
+{% else %}{% if not edit %}<p>No medicines yet. Add your first one below.</p>{% endif %}{% endfor %}
+<h2>{{ "Change details" if edit else "Add medicine" }}</h2>
+<form method="post" action="/save{{ '/%d' % edit.id if edit else '' }}">{{ token }}
+<input name="name" placeholder="Medicine name" maxlength="80" required value="{{ edit.name if edit }}">
+<input name="dose" placeholder="Dose, as prescribed" maxlength="40" required value="{{ edit.dose if edit }}">
+<input type="time" name="at" aria-label="Time" required value="{{ edit.at if edit }}">
+<button>Save medicine</button></form>
+{% if edit %}<p><a href="/">Cancel</a></p>{% endif %}
+<form method="post" action="/logout">{{ token }}<p><button>Log out</button></p></form>
+<script>
+async function check(){
+  const r = await fetch("/due"); if(!r.ok) return;
+  const list = await r.json();
+  document.getElementById("alert").textContent = list.length ? "Due now: " + list.join(", ") : "";
+}
+check(); setInterval(check, 30000);
+</script>
+{% endblock %}

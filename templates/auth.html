@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ "Create account" if new else "Log in" }}</h1>
+<form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Email<input type="email" name="email" required></label>
+<label>Password<input type="password" name="password" required></label>
+<button>{{ "Create account" if new else "Log in" }}</button></form>
+<p><a href="{{ '/login' if new else '/register' }}">{{ "I have an account" if new else "Create an account" }}</a></p>
+{% endblock %}

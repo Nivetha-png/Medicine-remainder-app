@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Medicine Reminder</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef5f4;--card:#fff;--ink:#12383b;--accent:#0b6e69;--due:#ffe3a3;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0f2224;--card:#183235;--ink:#e4f1ef;--accent:#3fa9a2;--due:#6b4e0c}}
+body{font:18px/1.5 "Atkinson Hyperlegible",sans-serif;background:var(--bg);color:var(--ink);max-width:32rem;margin:auto;padding:1rem}
+input,button{font:inherit;padding:.6rem;border-radius:.5rem;border:1px solid var(--accent);box-sizing:border-box}
+input{width:100%;margin-bottom:.6rem}button{background:var(--accent);color:#fff;cursor:pointer}
+a{color:var(--accent)}article{background:var(--card);border-left:.5rem solid var(--accent);padding:.8rem;margin:.8rem 0;border-radius:.5rem}
+article.due,#alert:not(:empty){background:var(--due);padding:.8rem}article form{display:inline}
+</style></head><body>{% for m in get_flashed_messages() %}<p role="alert">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}</body></html>
